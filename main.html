@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator </title>
+
+</head>
+
+<body>
+    <div class="calculator">
+        <input type="text" id="display" readonly>
+
+
+        <div class="up">
+            <button>AC</button>
+            <button>space</button>
+            <button>+/-</button>
+            <button>/</button>
+        </div>
+        <div>
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+            <button style="color:#1236d4;
+        font-weight: bold;background-color:rgb(131, 143, 234);">*</button>
+        </div>
+        <div>
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button style="color: #1236d4;
+        font-weight: bold; font-size: 100%;background-color:rgb(131, 143, 234);">-</button>
+        </div>
+
+        <div>
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button style="color: #1236d4;
+        font-weight: bold;background-color:rgb(131, 143, 234);">+</button>
+        </div>
+        <div>
+            <button>%</button>
+            <button>0</button>
+            <button>.</button>
+            <button style="color: #1236d4;
+        font-weight: bold; background-color:rgb(131, 143, 234);">=</button>
+        </div>
+    </div>
+    <link rel="stylesheet" href="style.css">
+    <script>
+ document.addEventListener("DOMContentLoaded", () => {
+
+    const input = document.getElementById("display");
+            const buttons = document.querySelectorAll("button");
+            let expression = "";
+            const operators = ["+", "-", "*", "/", "%"];
+
+    buttons.forEach(button => {
+                button.addEventListener("click", () => {
+                    const value = button.innerText;
+
+                    if (value === "AC") {
+                        expression = "";
+                        input.value = "";
+                    }
+                    else if (value === "space") {
+                        expression = expression.slice(0, -1);
+                        input.value = expression;
+                    }
+                    else if (value === "=") {
+                        if (expression) {
+                            input.value = calculate(expression);
+                            expression = input.value.toString();
+                        }
+                    }
+                    else {
+                        expression += value;
+                        input.value = expression;
+                    }
+                });
+    });
+
+            function calculate(exp) {
+        try {
+                let nums = exp.split(/[\+\-\*\/%]/).map(Number);
+            let ops = exp.replace(/[0-9.]/g, "").split("");
+
+            let result = nums[0];
+
+            for (let i = 0; i < ops.length; i++) {
+                switch (ops[i]) {
+                    case "+": result += nums[i + 1]; break;
+            case "-": result -= nums[i + 1]; break;
+            case "*": result *= nums[i + 1]; break;
+            case "/":
+            if (nums[i + 1] === 0) return "Error";
+            result /= nums[i + 1];
+            break;
+            case "%": result %= nums[i + 1]; break;
+                }
+            }
+            return result;
+        } catch {
+            return "Error";
+        }
+    }
+
+});
+    </script>
+</body>
+
+</html>
